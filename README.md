@@ -17,6 +17,7 @@ encoding (what an audit can see) and against the truth (what it cannot).
 | `run_oracle.py` | the best achievable policy |
 | `compute_visitation.py`, `compute_agreement.py`, `compute_action_gap.py` | scores of saved policies: states visited, agreement with the optimum, action gaps |
 | `compute_unread_shares.py` | the unread-share difference used to correct the gradient |
+| `compute_checks.py` | baselines, spread between simulated experts, and where the correction holds |
 | `published_results/` | one CSV per tier, one row per run, and the 640 learner-tier policies |
 
 In the CSV files, `vi` is the optimum and `ql` the learner; `lo_` and `hi_` mean low and high stress, and no prefix means
@@ -43,6 +44,7 @@ python compute_visitation.py
 python compute_agreement.py
 python compute_action_gap.py
 python compute_unread_shares.py
+python compute_checks.py
 ```
 
 New output goes to `results/`. To re-score the published policies without training, add the folder name, for example
