@@ -16,6 +16,7 @@ encoding (what an audit can see) and against the truth (what it cannot).
 | `run_sim.py`, `run_followup.py`, `run_converged.py`, `run_lockin.py` | the tiers |
 | `run_oracle.py` | the best achievable policy |
 | `compute_visitation.py`, `compute_agreement.py`, `compute_action_gap.py` | scores of saved policies: states visited, agreement with the optimum, action gaps |
+| `compute_moderate_action.py` | the learner's moderate-stress action used at every stress level, scored over the states visited |
 | `compute_unread_shares.py` | the unread-share difference used to correct the gradient |
 | `compute_checks.py` | baselines, spread between simulated experts, and where the correction holds |
 | `published_results/` | one CSV per tier, one row per run, and the 640 learner-tier policies |
@@ -30,6 +31,7 @@ gradient, `tru_gap` the gradient against the truth, and `visit_fid` visit-weight
 | `ql5` + `ql20` | learner, worlds 0-4 and 5-19 |
 | `prior`, `budget`, `replica`, `converged` | learner at other prior losses, training budgets, matrix-like settings, and longer training |
 | `uncoupled_*`, `depnone_*`, `misread_vi`, `instrument`, `lockin`, `startstate` | follow-up analyses |
+| `visitation12k`, `moderate_action12k` | saved learner-tier policies scored over the states visited: as trained, and with the moderate-stress action everywhere |
 
 Some tiers share runs: the files hold 9,561 distinct runs, not counting retrainings of existing worlds.
 
@@ -43,6 +45,7 @@ python run_followup.py startstate
 python compute_visitation.py
 python compute_agreement.py
 python compute_action_gap.py
+python compute_moderate_action.py
 python compute_unread_shares.py
 python compute_checks.py
 ```
